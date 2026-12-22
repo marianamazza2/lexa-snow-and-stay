@@ -2,6 +2,8 @@
 export const site = {
   name: 'Lexa Snow & Stay',
   location: 'Sierra Nevada · Granada',
+  // Filosofía de la marca
+  tagline: 'Una montaña. Un contacto. Infinitas experiencias.',
   // TODO: enlace real a la agenda de reservas de clases
   bookingUrl: '#clases',
   // TODO: usuario real de Instagram
@@ -15,7 +17,7 @@ export const site = {
   nav: [
     { label: 'Alojamientos', href: '#alojamientos' },
     { label: 'Clases', href: '#clases' },
-    { label: 'Sobre Lexa', href: '#lexa' },
+    { label: 'Sobre Alexa', href: '#lexa' },
     { label: 'Contacto', href: '#contacto' },
   ],
   legal: [

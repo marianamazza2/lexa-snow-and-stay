@@ -46,24 +46,24 @@ export function Hero() {
           </p>
           <h1 className="font-serif text-hero font-normal tracking-[-0.035em]">
             <span className="line-mask">
-              <span className="line-inner" style={delay(0.2)}>La montaña,</span>
+              <span className="line-inner" style={delay(0.2)}>Vive Sierra Nevada</span>
             </span>
             <span className="line-mask">
-              <span className="line-inner italic sm:pl-[1.2em]" style={delay(0.34)}>sin prisa.</span>
+              <span className="line-inner italic sm:pl-[1.2em]" style={delay(0.34)}>a tu manera.</span>
             </span>
           </h1>
         </div>
 
         <div
-          className="rise mt-8 grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] border-t sm:grid-cols-2 border-nieve/50 sm:mt-auto lg:grid-cols-3"
+          className="rise mt-8 grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] border-t sm:grid-cols-2 border-nieve/50 sm:mt-auto lg:grid-cols-4"
           style={delay(0.55)}
         >
-          <p className="col-span-2 py-5 text-base leading-relaxed sm:max-w-[40ch] sm:py-7 sm:pr-8 lg:col-span-1 lg:text-[1.05rem]">
-            Cuatro apartamentos y clases privadas de esquí y snowboard. Tú subes. Del resto nos ocupamos nosotros.
+          <p className="col-span-2 py-5 text-[0.95rem] leading-relaxed sm:max-w-[64ch] sm:py-6 sm:pr-8 sm:text-base">
+            Descubre la montaña con una experiencia hecha a tu medida. Alojamientos seleccionados, clases personalizadas de esquí y snowboard, alquiler de material y asesoramiento local para que solo tengas que preocuparte de disfrutar.
           </p>
 
           <HeroLink href="#alojamientos" index="01" label="Dormir" short="Apartamentos" title="Apartamentos" className="lg:border-l lg:px-7" />
-          <HeroLink href="#clases" index="02" label="Aprender" short="Clases" title="Clases con Lexa" className="border-l border-nieve/50 pl-4 sm:pl-7 lg:px-7" />
+          <HeroLink href="#clases" index="02" label="Aprender" short="Clases" title="Clases a tu medida" className="border-l border-nieve/50 pl-4 sm:pl-7 lg:px-7" />
 
         </div>
       </div>

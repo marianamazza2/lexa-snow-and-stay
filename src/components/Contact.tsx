@@ -10,8 +10,8 @@ import {
   MailIcon,
 } from "./icons";
 
-const TOPICS = ["Alojamiento", "Clases", "Otra consulta"] as const;
-// En móvil, etiquetas cortas para que las tres opciones quepan en una fila
+const TOPICS = ["Alojamiento", "Clases", "Material", "Otra consulta"] as const;
+// En móvil, etiquetas cortas en los motivos de consulta
 const TOPIC_SHORT: Record<string, string> = { "Otra consulta": "Otra" };
 type Topic = (typeof TOPICS)[number];
 
@@ -96,17 +96,18 @@ export function Contact() {
           </Reveal>
           <h2
             id="contacto-titulo"
-            className="mt-5 font-serif text-[clamp(2.5rem,6vw,5.5rem)] sm:mt-6 font-light leading-[0.95] tracking-[-0.03em]"
+            className="mt-5 font-serif text-[clamp(2.5rem,4.6vw,4.75rem)] sm:mt-6 font-light leading-[1] tracking-[-0.03em]"
           >
             <MaskLine>Hablemos de</MaskLine>
             <MaskLine delay={0.08}>
-              <em className="italic text-lago">tu escapada.</em>
+              <em className="italic text-lago">tu próxima aventura.</em>
             </MaskLine>
           </h2>
           <Reveal delay={0.15}>
             <p className="mt-5 max-w-[40ch] text-lead text-piedra sm:mt-7">
-              ¿Dudas sobre disponibilidad, niveles o algo concreto? Escríbenos y
-              te respondemos personalmente.
+              ¿Buscas alojamiento, quieres reservar unas clases, alquilar
+              material o necesitas ayuda para organizar tu escapada a Sierra
+              Nevada? Escríbeme y diseñaremos juntos una experiencia a tu medida.
             </p>
           </Reveal>
 
@@ -222,7 +223,7 @@ export function Contact() {
                     <legend className="mb-3 text-sm font-semibold text-pizarra">
                       ¿Sobre qué quieres consultar?
                     </legend>
-                    <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
+                    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                       {TOPICS.map((t) => (
                         <label
                           key={t}

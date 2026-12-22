@@ -1,46 +1,42 @@
-// Textos de la sección "El servicio" y "Sobre Lexa".
-// PROVISIONALES: redactados para el diseño; hay que validarlos con la clienta
-// (años de experiencia, titulación y biografía son inventados).
+// Textos de "El servicio" y "Quién está detrás", escritos por la clienta (diciembre 2026).
+// LEXA es la marca; Alexa es la persona.
 
 const unsplash = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
 
 export const service = {
   eyebrow: 'El servicio',
-  // El titular va en dos frases: la segunda se muestra en cursiva
-  statement: ['Tú solo vienes a disfrutar de la nieve.', 'Del resto nos ocupamos nosotros.'],
-  // PROVISIONAL: validar con la clienta
-  intro: [
-    'Lexa Snow & Stay reúne en un solo lugar lo que necesitas para tu escapada a Sierra Nevada: dónde dormir y con quién aprender.',
-    'Eliges uno de nuestros apartamentos, reservas tus clases de esquí o snowboard con Lexa y llegas con todo resuelto. Sin buscar alojamiento por un lado y profesor por otro: si tienes dudas sobre fechas, niveles o cualquier detalle, te ayudamos personalmente. Así dedicas el tiempo a lo que importa: disfrutar de la nieve.',
-  ],
+  // El titular va en dos partes: la segunda se muestra en cursiva
+  statement: ['Mucho más que', 'una escapada a la nieve.'],
+  intro:
+    'Te ayudo a organizar tu experiencia en Sierra Nevada de principio a fin, combinando alojamiento, clases, alquiler de material y recomendaciones locales. Todo con un trato directo, cercano y personalizado.',
   points: [
     {
-      tag: 'Alojamientos',
-      title: 'Apartamentos',
+      tag: 'Apartamentos',
+      title: 'Tu hogar en la montaña.',
       // PROVISIONAL: foto de ejemplo (Unsplash) hasta tener las reales
       image: unsplash('1585803114088-cd027272106a'),
       imageAlt: 'Salón con grandes ventanales y paisaje nevado',
-      text: 'Cuatro apartamentos cuidados, con fotos, capacidad y servicios a la vista. Reservas en Airbnb o Booking, con la seguridad de siempre.',
+      text: 'Una amplia selección de alojamientos de gestión propia y de nuestros colaboradores inmobiliarios. Encuentra el espacio ideal para disfrutar de Sierra Nevada en pareja, con amigos o en familia.',
       cta: 'Ver alojamientos',
       href: '#alojamientos',
     },
     {
-      tag: 'Clases',
-      title: 'Clases a tu medida',
+      tag: 'Clases a tu medida',
+      title: 'Aprende, evoluciona y disfruta.',
       image: unsplash('1772612212594-a75105a10bd4'),
       imageAlt: 'Persona aprendiendo a hacer snowboard en una pista suave',
-      text: 'Snowboard y esquí, de hasta tres personas. Consultas los horarios libres y reservas tu clase en un minuto.',
+      text: 'Clases de esquí y snowboard adaptadas a tu nivel, ritmo y objetivos. Tanto si es tu primera vez en la nieve como si quieres perfeccionar tu técnica, te ayudamos a ganar confianza y disfrutar de cada bajada.',
       cta: 'Ver clases',
       href: '#clases',
     },
     {
-      tag: 'Contacto',
-      title: 'Trato cercano',
+      tag: 'Trato cercano',
+      title: 'Tu persona de confianza en Sierra Nevada.',
       image: unsplash('1703080138499-f1f0dbc7da42'),
       imageAlt: 'Instructora y alumno esquiando con montañas nevadas al fondo',
-      text: '¿Dudas sobre fechas, niveles o algo concreto? Escríbenos y te respondemos personalmente.',
-      cta: 'Escríbenos',
+      text: 'Conocer la estación desde dentro marca la diferencia. Te asesoro antes y durante tu estancia para que aproveches al máximo cada momento, con un único contacto y sin complicaciones.',
+      cta: 'Escríbeme',
       href: '#contacto',
     },
   ],
@@ -48,16 +44,18 @@ export const service = {
 
 export const about = {
   eyebrow: 'Quién está detrás',
-  title: 'Hola, soy Lexa',
-  // La cita es el titular visible de la sección; la palabra destacada va en cursiva
-  quote: 'La montaña se disfruta más cuando te sientes segura en ella.',
-  quoteHighlight: 'segura',
-  intro:
-    'Soy Lexa, instructora titulada de snowboard y esquí. Aprendí a deslizarme en Sierra Nevada y aquí sigo, cada invierno. Grupos pequeños, mucha paciencia y la confianza para que avances a tu ritmo.',
-  portraitCaption: 'Instructora titulada',
+  // El titular va en dos partes: la segunda se muestra en cursiva
+  title: ['Soy Alexa, y la montaña es', 'mi forma de vida.'],
+  intro: [
+    'Técnica deportiva titulada en snowboard desde 2018, emprendedora y apasionada por los deportes de invierno.',
+    'Mi experiencia viviendo y trabajando en Sierra Nevada me ha permitido crear una red de profesionales locales de confianza para ofrecerte un servicio integral: alojamientos, clases de esquí y snowboard, alquiler de material y asesoramiento personalizado.',
+    'LEXA nace con el objetivo de compartir mi pasión por la montaña y ayudarte a descubrir Sierra Nevada de una forma auténtica, cercana y personalizada.',
+  ],
+  portraitCaption: 'Técnica deportiva',
   facts: [
-    { value: '10', suffix: '+', label: 'temporadas en Sierra Nevada' },
-    { value: '3', suffix: '', label: 'personas como máximo por clase' },
-    { value: '2', suffix: '', label: 'disciplinas: snowboard y esquí' },
+    { value: '2018', suffix: '', label: 'Titulada como técnica deportiva en snowboard' },
+    { value: '2', suffix: '', label: 'Modalidades deportivas, esquí y snowboard' },
+    { value: '360', suffix: '°', label: 'Servicio integral en la nieve' },
+    { value: '100', suffix: '%', label: 'Atención personalizada' },
   ],
 } as const

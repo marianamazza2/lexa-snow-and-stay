@@ -1,20 +1,16 @@
-import { useState } from 'react'
 import { service } from '@/content/about'
-import { cn } from '@/lib/cn'
 import { MobileSlider } from './MobileSlider'
 import { Reveal } from './Reveal'
 import { ScrollWords } from './ScrollWords'
 import { ArrowRightIcon } from './icons'
 
 /**
- * "El servicio": titular grande alineado a la izquierda (la segunda frase en
- * cursiva), el texto (en móvil, con "Ver más") y los tres servicios en
- * tarjetas: en móvil, un slider; en escritorio, en fila.
+ * "El servicio": titular grande alineado a la izquierda (la segunda parte en
+ * cursiva), el texto y los tres servicios en tarjetas: en móvil, un slider; en
+ * escritorio, en fila.
  */
 export function Services() {
   const [lead, end] = service.statement
-  const [open, setOpen] = useState(false)
-  const [first, ...rest] = service.intro
 
   return (
     <section id="servicio" aria-labelledby="servicio-titulo" className="bg-nieve py-24 sm:py-28 lg:py-[120px]">
@@ -25,32 +21,12 @@ export function Services() {
         </Reveal>
         <h2
           id="servicio-titulo"
-          className="mt-8 max-w-[16ch] font-serif text-[clamp(2.6rem,6.2vw,5.75rem)] font-light leading-[1.02] tracking-[-0.025em] text-pizarra lg:max-w-[22ch]"
+          className="mt-8 max-w-[16ch] text-balance font-serif text-[clamp(2.6rem,6.2vw,5.75rem)] font-light leading-[1.02] tracking-[-0.025em] text-pizarra lg:max-w-[22ch]"
         >
           <ScrollWords text={lead} /> <ScrollWords text={end} className="italic text-lago" />
         </h2>
-        {/* Explicación del servicio, justo debajo del titular. En móvil, el resto tras "Ver más" */}
-        <Reveal delay={0.1} className="mt-8 max-w-5xl text-lead text-piedra sm:mt-10">
-          <p>{first}</p>
-          <div
-            id="servicio-mas"
-            className={cn('gap-5 sm:mt-5 sm:grid', open ? 'mt-5 grid' : 'hidden')}
-          >
-            {rest.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          {rest.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-              aria-controls="servicio-mas"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-lago underline underline-offset-4 sm:hidden"
-            >
-              {open ? 'Ver menos' : 'Ver más'}
-            </button>
-          )}
+        <Reveal delay={0.1} className="mt-8 max-w-3xl text-lead text-piedra sm:mt-10">
+          <p>{service.intro}</p>
         </Reveal>
 
         {/* Los tres servicios: tarjetas */}
@@ -59,7 +35,7 @@ export function Services() {
           className="mt-12 sm:mt-20 lg:mt-24"
           gridClassName="sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
         >
-          {service.points.map((point, i) => (
+          {service.points.map((point) => (
             <li key={point.title}>
               <a
                 href={point.href}
@@ -75,8 +51,9 @@ export function Services() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-5 sm:p-7">
-                  <span className="text-sm font-semibold text-lago">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-1.5 font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] leading-[1.1] text-pizarra">
+                  <span className="text-sm font-semibold text-lago">{point.tag}</span>
+                  {/* Reserva dos líneas para que los textos empiecen a la misma altura */}
+                  <h3 className="mt-1.5 text-balance font-serif sm:min-h-[2.2em] text-[clamp(1.5rem,1.85vw,2.1rem)] leading-[1.1] text-pizarra">
                     {point.title}
                   </h3>
                   <p className="mb-6 mt-2.5 leading-relaxed text-piedra">{point.text}</p>

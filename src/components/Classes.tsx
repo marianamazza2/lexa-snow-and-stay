@@ -35,7 +35,7 @@ export function Classes() {
             </Reveal>
             <h2
               id="clases-titulo"
-              className="mt-6 font-serif text-[clamp(2.75rem,7vw,6.5rem)] font-light leading-[0.95] tracking-[-0.03em]"
+              className="mt-6 font-serif text-[clamp(2.4rem,4.7vw,5.25rem)] font-light leading-[1] tracking-[-0.03em]"
             >
               <MaskLine>{lineA}</MaskLine>
               <MaskLine delay={0.1}>
@@ -63,10 +63,7 @@ export function Classes() {
                   <span className="font-serif text-[1.75rem] italic text-glaciar">
                     {i + 1}
                   </span>
-                  <p className="mt-2 font-semibold">{step.title}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-glaciar">
-                    {step.text}
-                  </p>
+                  <p className="mt-2 leading-snug text-crema">{step.text}</p>
                 </Reveal>
               ))}
             </ol>
@@ -90,18 +87,21 @@ export function Classes() {
                     loading="lazy"
                     className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
+                  <span className="absolute left-4 top-4 rounded-control bg-nieve px-3 py-1.5 text-xs font-semibold text-pizarra">
+                    {mode.name}
+                  </span>
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-7">
                   <p className="text-sm font-semibold text-glaciar">
-                    {mode.discipline} · {mode.level}
+                    {mode.hook}
                   </p>
-                  <h3 className="mt-1.5 font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] font-normal leading-[1.1]">
+                  <h3 className="mt-1.5 text-balance font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] font-normal leading-[1.1] sm:min-h-[2.2em]">
                     {mode.title}
                   </h3>
                   <p className="mb-6 mt-2.5 leading-relaxed text-crema">{mode.text}</p>
                   <a
                     href={site.bookingUrl}
-                    aria-label={`Reservar clase de ${mode.discipline.toLowerCase()}: ${mode.title}`}
+                    aria-label={`Reservar clase: ${mode.name}`}
                     className="btn btn-light mt-auto self-start"
                   >
                     Reservar
@@ -131,11 +131,11 @@ export function Classes() {
             className="absolute inset-0 bg-[linear-gradient(0deg,rgba(36,72,97,0.92)_0%,rgba(36,72,97,0.55)_55%,rgba(36,72,97,0.1)_100%)] sm:bg-[linear-gradient(90deg,rgba(36,72,97,0.92)_0%,rgba(36,72,97,0.6)_45%,rgba(36,72,97,0)_78%)]"
           />
           <div className="absolute inset-0 flex flex-col justify-end gap-6 px-6 pb-10 sm:justify-center sm:px-12 sm:pb-0 lg:px-16">
-            <span className="eyebrow">Hasta 3 personas por clase</span>
-            <p className="max-w-[13ch] font-serif text-[clamp(2.5rem,5.5vw,4.75rem)] font-light leading-[0.98] tracking-[-0.02em]">
+            <p className="font-semibold">{classesCta.hook}</p>
+            <p className="max-w-[13ch] text-balance font-serif text-[clamp(2.5rem,5.5vw,4.75rem)] font-light leading-[0.98] tracking-[-0.02em]">
               {classesCta.title}
             </p>
-            <p className="max-w-[40ch] text-lead text-nieve">
+            <p className="max-w-[46ch] text-lead text-nieve">
               {classesCta.text}
             </p>
             <div>

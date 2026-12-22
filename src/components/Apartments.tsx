@@ -5,18 +5,12 @@ import { MobileSlider } from './MobileSlider'
 import { MaskLine, Reveal } from './Reveal'
 import { ArrowRightIcon } from './icons'
 
-// Número en letra para el titular («Cuatro casas, una montaña.»)
-const numberWords: Record<number, string> = { 2: 'Dos', 3: 'Tres', 4: 'Cuatro', 5: 'Cinco', 6: 'Seis' }
-
 /**
  * Alojamientos: cabecera editorial y los apartamentos en una cuadrícula de dos
  * columnas, todos al mismo tamaño para que ninguno destaque sobre otro.
  * Cada tarjeta es una foto a sangre con el texto encima y lleva a su ficha.
  */
 export function Apartments() {
-  const total = publishedApartments.length
-  const count = numberWords[total]
-
   return (
     <section
       id="alojamientos"
@@ -31,24 +25,19 @@ export function Apartments() {
             </Reveal>
             <h2
               id="alojamientos-titulo"
-              className="mt-6 font-serif text-[clamp(2.75rem,7vw,6.5rem)] font-light leading-[0.95] tracking-[-0.03em] text-pizarra"
+              className="mt-6 font-serif text-[clamp(2.5rem,5.6vw,5.75rem)] font-light leading-[1] tracking-[-0.03em] text-pizarra"
             >
-              {count ? (
-                <>
-                  <MaskLine>{count} casas,</MaskLine>
-                  <MaskLine delay={0.1}>
-                    <em className="italic">una montaña.</em>
-                  </MaskLine>
-                </>
-              ) : (
-                <MaskLine>Tu casa en Sierra Nevada</MaskLine>
-              )}
+              <MaskLine>Encuentra tu lugar</MaskLine>
+              <MaskLine delay={0.1}>
+                <em className="italic">en la montaña.</em>
+              </MaskLine>
             </h2>
           </div>
           <Reveal delay={0.15}>
-            <p className="max-w-[42ch] text-lead text-piedra">
-              Cálidos, bien equipados y a pocos pasos de las pistas. Entra en cada uno y reserva directo en Airbnb o
-              Booking.
+            <p className="max-w-[52ch] text-lead text-piedra">
+              Disponemos de una amplia selección de apartamentos en Sierra Nevada, tanto de gestión directa como a
+              través de nuestra red de colaboradores inmobiliarios. Te ayudamos a encontrar el alojamiento que mejor se
+              adapte a tus necesidades, presupuesto y forma de disfrutar de la montaña.
             </p>
           </Reveal>
         </div>

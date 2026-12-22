@@ -1,18 +1,19 @@
 import { about } from '@/content/about'
 import { site } from '@/content/site'
+import { cn } from '@/lib/cn'
 import { ParallaxImage } from './ParallaxImage'
 import { MaskLine, Reveal } from './Reveal'
 import { ArrowRightIcon } from './icons'
 
-// TODO: foto de Lexa (vertical, 4:5). Guardarla en /public/images y poner aquí la ruta.
+// TODO: foto de Alexa (vertical, 4:5). Guardarla en /public/images y poner aquí la ruta.
 const portrait: string | null = null
 
 /**
- * "Sobre Lexa": retrato vertical a la izquierda; a la derecha la cita como
- * titular grande, una presentación breve y los datos en números enormes.
+ * "Quién está detrás": retrato vertical a la izquierda; a la derecha el titular,
+ * la presentación de Alexa y cuatro datos en números grandes.
  */
 export function About() {
-  const [quoteStart, quoteEnd] = about.quote.split(about.quoteHighlight)
+  const [lead, highlight] = about.title
 
   return (
     <section
@@ -20,13 +21,13 @@ export function About() {
       aria-labelledby="lexa-titulo"
       className="relative flex min-h-svh scroll-mt-[72px] items-center overflow-hidden bg-crema"
     >
-      <div className="shell grid items-center gap-14 py-24 sm:py-28 lg:grid-cols-12 lg:gap-16 lg:py-20">
+      <div className="shell grid items-center gap-14 py-24 sm:py-28 lg:grid-cols-12 lg:gap-16 lg:pb-10 lg:pt-[92px]">
         {/* Retrato */}
         <div className="lg:col-span-5 lg:max-w-[min(100%,calc((100svh-10rem)*0.8))]">
           <div className="relative">
             <ParallaxImage
               src={portrait}
-              alt="Lexa, instructora de snowboard y esquí, en Sierra Nevada"
+              alt="Alexa, técnica deportiva en snowboard, en Sierra Nevada"
               className="aspect-[4/5] bg-lino"
               strength={6}
               fallback={<PortraitPlaceholder />}
@@ -40,32 +41,31 @@ export function About() {
           <Reveal>
             <p className="eyebrow text-piedra">{about.eyebrow}</p>
           </Reveal>
-          <h2 id="lexa-titulo" className="sr-only">
-            {about.title}
+          <h2
+            id="lexa-titulo"
+            className="mt-5 text-balance font-serif text-[clamp(2.1rem,3.6vw,3.5rem)] font-light leading-[1.05] tracking-[-0.02em] text-pizarra"
+          >
+            <MaskLine>
+              {lead} <em className="italic text-lago">{highlight}</em>
+            </MaskLine>
           </h2>
 
-          <blockquote className="mt-7 font-serif text-[clamp(2.2rem,4.4vw,4rem)] font-light leading-[1.05] tracking-[-0.02em] text-pizarra">
-            <MaskLine>
-              «{quoteStart}
-              <em className="italic text-lago">{about.quoteHighlight}</em>
-              {quoteEnd}»
-            </MaskLine>
-          </blockquote>
-
-          <Reveal delay={0.15}>
-            <p className="mt-7 max-w-[52ch] text-lead text-piedra">{about.intro}</p>
+          <Reveal delay={0.15} className="mt-6 grid max-w-[68ch] gap-3 leading-relaxed text-piedra">
+            {about.intro.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </Reveal>
 
-          <dl className="mt-12 grid grid-cols-3 border-t border-pizarra lg:mt-14">
+          <dl className="mt-9 grid grid-cols-2 gap-y-6 border-t border-pizarra pt-6 sm:grid-cols-4">
             {about.facts.map((f, i) => (
               <Reveal
                 key={f.label}
                 delay={0.25 + i * 0.1}
                 y={16}
-                className={i > 0 ? 'border-l border-escarcha pl-4 pt-6 sm:pl-6' : 'pr-4 pt-6 sm:pr-6'}
+                className={cn('pr-3', i % 2 === 1 && 'border-l border-pizarra/20 pl-4', i === 2 && 'sm:border-l sm:border-pizarra/20 sm:pl-4')}
               >
                 <dt className="sr-only">{f.label}</dt>
-                <dd className="font-serif text-[clamp(3.25rem,7.5vw,7rem)] font-light leading-[0.85] tracking-[-0.04em] text-pizarra">
+                <dd className="font-serif text-[clamp(2.75rem,4vw,4.25rem)] font-light leading-[0.9] tracking-[-0.03em] text-pizarra">
                   {f.value}
                   {f.suffix && <span className="text-lago">{f.suffix}</span>}
                 </dd>
@@ -76,7 +76,7 @@ export function About() {
             ))}
           </dl>
 
-          <Reveal delay={0.5} className="mt-12 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+          <Reveal delay={0.5} className="mt-9 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
             <a
               href={site.bookingUrl}
               className="group btn btn-primary px-4 sm:px-6"
@@ -105,7 +105,7 @@ function PortraitPlaceholder() {
       <svg aria-hidden viewBox="0 0 200 80" className="mb-6 w-1/2 text-nieve/80" fill="currentColor">
         <path d="M0 80 L45 38 L70 55 L105 15 L140 50 L160 36 L200 70 L200 80 Z" />
       </svg>
-      <span className="text-[0.65rem] font-medium uppercase tracking-[0.3em] text-piedra">Foto de Lexa</span>
+      <span className="text-[0.65rem] font-medium uppercase tracking-[0.3em] text-piedra">Foto de Alexa</span>
     </div>
   )
 }

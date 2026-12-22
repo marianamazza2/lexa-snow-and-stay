@@ -1,6 +1,4 @@
-// Textos de la sección "Clases".
-// PROVISIONALES: redactados para el diseño. Duraciones, punto de encuentro y la
-// textos son de ejemplo y hay que validarlos con la clienta.
+// Textos de la sección "Clases", escritos por la clienta (diciembre 2026).
 // Fotos de Unsplash (licencia libre), se sustituirán por las reales.
 
 const unsplash = (id: string, w = 1000) =>
@@ -8,17 +6,18 @@ const unsplash = (id: string, w = 1000) =>
 
 export const classesIntro = {
   eyebrow: 'Clases',
-  title: 'Aprende con Lexa',
   // El titular se muestra en dos líneas; la segunda en cursiva
-  titleLines: ['Aprende', 'con Lexa.'],
-  text: 'Clases particulares de snowboard y esquí, de hasta tres personas, en las pistas de Sierra Nevada. Vamos a tu ritmo, con atención de verdad y la confianza de alguien que conoce cada rincón de la montaña.',
+  titleLines: ['Cada bajada,', 'una nueva conquista.'],
+  text: 'No importa tu edad ni tu experiencia. Nuestras clases están diseñadas para que aprendas de forma progresiva, ganes seguridad y descubras lo divertido que puede ser deslizarte por la nieve.',
 }
 
 export type ClassMode = {
   id: string
-  discipline: 'Snowboard' | 'Esquí'
+  /** Nombre de la clase: etiqueta sobre la foto */
+  name: string
+  /** Primera frase, encima del título */
+  hook: string
   title: string
-  level: string
   text: string
   image: string
   imageAlt: string
@@ -27,59 +26,52 @@ export type ClassMode = {
 export const classModes: ClassMode[] = [
   {
     id: 'snow-iniciacion',
-    discipline: 'Snowboard',
-    title: 'Iniciación',
-    level: 'Desde cero',
-    text: 'Tus primeros pasos sobre la tabla: equilibrio, frenar y tus primeros giros con seguridad.',
+    name: 'Iniciación al snowboard',
+    hook: 'Snowboard desde cero.',
+    title: 'Tu primera tabla, tu primera aventura.',
+    text: 'Aprende los fundamentos del snowboard, desde el equilibrio y el control de los cantos hasta tus primeros giros. Una experiencia divertida y progresiva para comenzar con confianza y seguridad.',
     image: unsplash('1772612212594-a75105a10bd4'),
     imageAlt: 'Persona aprendiendo a hacer snowboard en una pista suave',
   },
   {
     id: 'snow-perfeccionamiento',
-    discipline: 'Snowboard',
-    title: 'Perfeccionamiento',
-    level: 'Ya bajas pistas',
-    text: 'Giros más limpios, control de velocidad y confianza para disfrutar de cualquier pista.',
+    name: 'Perfeccionamiento de snowboard',
+    hook: 'Lleva tu snowboard al siguiente nivel.',
+    title: 'Más técnica, más confianza, más libertad.',
+    text: 'Mejora tu postura, perfecciona tus giros, trabaja el carving y adquiere recursos técnicos para desenvolverte con mayor fluidez en diferentes pendientes y condiciones de nieve.',
     image: unsplash('1771271949519-d807aa88a7b8'),
     imageAlt: 'Snowboarder trazando una curva en la pista',
   },
   {
     id: 'snow-freestyle',
-    discipline: 'Snowboard',
-    title: 'Iniciación al freestyle',
-    level: 'Nivel intermedio',
-    text: 'Primeros saltos, ollies y cajones del snowpark, paso a paso y con la técnica correcta.',
+    name: 'Iniciación al freestyle',
+    hook: 'Descubre tu lado más creativo.',
+    title: 'La montaña es tu terreno de juego.',
+    text: 'Iníciate en el mundo del freestyle aprendiendo trucos básicos, pequeños saltos, flat tricks y los fundamentos para comenzar a disfrutar del snowpark de forma progresiva y segura.',
     image: unsplash('1776789472329-2766e6f4ee17'),
     imageAlt: 'Snowboarder saltando bajo un cielo azul despejado',
   },
   {
     id: 'ski-iniciacion',
-    discipline: 'Esquí',
-    title: 'Iniciación',
-    level: 'Desde cero',
-    text: 'Aprende a ponerte los esquís, frenar en cuña y encadenar tus primeros giros.',
+    name: 'Iniciación al esquí',
+    hook: 'Esquí desde cero.',
+    title: 'Tus primeros pasos hacia grandes bajadas.',
+    text: 'Aprende a deslizarte, controlar la velocidad, frenar y realizar tus primeros giros. Clases adaptadas a tu ritmo para disfrutar de la nieve desde el primer día.',
     image: unsplash('1703080138499-f1f0dbc7da42'),
-    imageAlt: 'Instructora y alumno esquiando con montañas nevadas al fondo',
+    imageAlt: 'Dos personas esquiando con montañas nevadas al fondo',
   },
 ]
 
+// `title` es la etiqueta corta de las pestañas en móvil
 export const howItWorks = [
-  {
-    title: 'Elige tu clase',
-    text: 'Snowboard o esquí, según tu nivel. Si dudas, escríbenos y te orientamos.',
-  },
-  {
-    title: 'Reserva tu hora',
-    text: 'En la agenda ves los horarios libres y reservas la clase en un minuto.',
-  },
-  {
-    title: 'Nos vemos en pistas',
-    text: 'Te esperamos en el punto de encuentro con todo listo para empezar.',
-  },
+  { title: 'Elige', text: 'Elige tu modalidad, nivel y objetivos.' },
+  { title: 'Contacta', text: 'Contacta con nosotros y organizamos tus clases.' },
+  { title: 'Disfruta', text: 'Equípate y empieza a disfrutar de la montaña.' },
 ]
 
 export const classesCta = {
-  title: '¿Te animas a tu primera bajada?',
-  text: 'Consulta las horas disponibles y reserva tu clase directamente en la agenda.',
+  hook: 'Las mejores aventuras empiezan con un primer paso.',
+  title: 'Nos vemos en la nieve.',
+  text: 'Ya sea tu primera experiencia en la montaña o tu próxima aventura, estoy aquí para ayudarte a hacerla inolvidable. Tú pones las ganas, nosotros organizamos el resto.',
   image: unsplash('1685694590593-a0fe68b8d9b4', 2000),
 }

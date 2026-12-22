@@ -27,8 +27,8 @@
   /* Escala tipográfica de toda la web */
   --text-display: clamp(2.75rem, 8vw, 5.75rem); /* titular del hero */
   --text-display--line-height: 1.02;
-  --text-hero: clamp(4rem, 11.5vw, 12rem); /* titular grande del hero */
-  --text-hero--line-height: 0.88;
+  --text-hero: clamp(3.4rem, 9.4vw, 10.5rem); /* titular grande del hero */
+  --text-hero--line-height: 0.94;
   --text-title: clamp(2.4rem, 4.6vw, 4rem); /* títulos de sección */
   --text-title--line-height: 1.05;
   --text-card: 1.7rem; /* títulos de tarjetas */

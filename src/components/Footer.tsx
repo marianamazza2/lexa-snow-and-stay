@@ -25,8 +25,8 @@ export function Footer({ home = true }: { home?: boolean }) {
             <a href={home ? '#inicio' : '/'} aria-label="Lexa Snow & Stay, inicio" className="inline-block">
               <Logo className="h-11 sm:h-16" />
             </a>
-            <p className="mt-4 max-w-[36ch] text-sm text-nieve/75 sm:mt-6 sm:text-base">
-              Apartamentos y clases de esquí y snowboard en Sierra Nevada.
+            <p className="mt-5 max-w-[20ch] font-serif text-2xl font-light leading-tight sm:mt-7 sm:text-[2rem]">
+              {site.tagline}
             </p>
           </div>
 

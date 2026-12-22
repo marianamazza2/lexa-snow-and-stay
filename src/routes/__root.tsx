@@ -12,7 +12,8 @@ export const Route = createRootRoute({
       { title: 'Lexa Snow & Stay · Sierra Nevada' },
       {
         name: 'description',
-        content: 'Apartamentos y clases de esquí y snowboard en Sierra Nevada.',
+        content:
+          'Alojamientos, clases de esquí y snowboard, alquiler de material y asesoramiento local en Sierra Nevada. Una montaña. Un contacto. Infinitas experiencias.',
       },
     ],
     links: [
